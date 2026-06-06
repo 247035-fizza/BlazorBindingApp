@@ -1,0 +1,96 @@
+﻿@page "/greeting"
+@rendermode InteractiveServer
+
+<PageTitle>Greeting Component</PageTitle>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <!-- Header Card -->
+            <div class="card shadow-sm mb-4" style="border-top: 4px solid #6a0dad;">
+                <div class="card-body text-center py-4">
+                    <h2 class="fw-bold" style="color: #6a0dad;">
+                        👋 Greeting Component
+                    </h2>
+                    <p class="text-muted mb-0">Blazor Data Binding Demo</p>
+                </div>
+            </div>
+
+            <!-- Input Card -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-2">
+                        <span class="badge me-2" style="background-color: #6a0dad;">Two-Way Binding</span>
+                        <code class="text-muted" style="font-size:12px;">@@bind="userName"</code>
+                    </div>
+                    <label class="form-label fw-bold">Enter Your Name:</label>
+                    <input type="text"
+                           class="form-control form-control-lg"
+                           placeholder="Type your name here..."
+                           style="border: 2px solid #6a0dad; border-radius: 10px;"
+                           @oninput="@((e) => { userName = e.Value.ToString(); })" />
+                    <small class="text-muted mt-1 d-block">
+                        ⬆ UI updates variable, variable updates UI
+                    </small>
+                </div>
+            </div>
+
+            <!-- Greeting Output Card -->
+            <div class="card shadow-sm mb-4" style="background: linear-gradient(135deg, #f3e8ff, #e8f0ff);">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-2">
+                        <span class="badge me-2" style="background-color: #198754;">One-Way Binding</span>
+                        <code class="text-muted" style="font-size:12px;">@@greetingMessage</code>
+                    </div>
+                    <label class="form-label fw-bold">Greeting Message:</label>
+
+                    @if (string.IsNullOrWhiteSpace(userName))
+                    {
+                        <div class="alert mb-0" style="background-color:#f0e6ff; border-left: 4px solid #6a0dad; border-radius:10px;">
+                            <p class="mb-0 text-muted fst-italic">
+                                Please enter your name above.
+                            </p>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert mb-0" style="background-color:#d4edda; border-left: 4px solid #198754; border-radius:10px;">
+                            <h4 class="mb-0 fw-bold" style="color: #198754;">
+                                Hello, @userName! Welcome to Blazor! 🎉
+                            </h4>
+                        </div>
+                    }
+
+                    <small class="text-muted mt-1 d-block">
+                        ⬆ Variable displays in UI only (read-only)
+                    </small>
+                </div>
+            </div>
+
+            <!-- Variable Value Card -->
+            <div class="card shadow-sm mb-4" style="border-left: 4px solid #0d6efd;">
+                <div class="card-body p-3">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <span class="text-muted" style="font-size:14px;">
+                            Current value of <code>userName</code> variable:
+                        </span>
+                        @if (string.IsNullOrWhiteSpace(userName))
+                        {
+                            <span class="badge bg-secondary">empty</span>
+                        }
+                        else
+                        {
+                            <span class="badge" style="background-color:#6a0dad; font-size:14px;">@userName</span>
+                        }
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@code {
+    private string userName = "";
+}
